@@ -71,7 +71,7 @@ RUN CGO_ENABLED=1 CC=gcc GOOS=${TARGETOS} GOARCH=${TARGETARCH} GO111MODULE=on go
     ./
 
 # Use alpine tiny images as a base
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 ENV USER_UID=2001 \
     USER_NAME=appuser \
@@ -84,7 +84,7 @@ COPY NOTICE /usr/share/doc/graphite-remote-adapter/NOTICE
 COPY LICENSE /usr/share/doc/graphite-remote-adapter/LICENSE
 
 # Install runtime dependencies
-# renovate: datasource=repology depName=alpine_3_24/lz4-libs versioning=apk syncWith=alpine
+# renovate: datasource=repology depName=alpine_3_25/lz4-libs versioning=apk syncWith=alpine
 ARG LZ4_LIBS_VERSION=1.10.0-r1
 RUN apk add --no-cache lz4-libs=${LZ4_LIBS_VERSION}
 
